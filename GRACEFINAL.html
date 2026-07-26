@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Congrats, Senior Alexandra! 🎓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  :root{
+    --cream:#FFF8F4;
+    --blush:#FBD8E3;
+    --blush-deep:#F6A9C4;
+    --gold:#E7B15C;
+    --gold-soft:#F3D8A6;
+    --plum:#3B2635;
+    --plum-soft:#6E5464;
+    --white:#FFFFFF;
+    --shadow:0 20px 40px -15px rgba(59,38,53,0.18);
+    --shadow-soft:0 10px 25px -10px rgba(59,38,53,0.12);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--plum);
+    background:var(--cream);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Playfair Display', serif;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--blush-deep); color:var(--white); }
+
+  /* focus visibility */
+  button:focus-visible, input:focus-visible, .name-highlight:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- BACKGROUND SPARKLES ---------- */
+  .sparkle-field{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+  }
+  .sparkle{
+    position:absolute;
+    opacity:0.55;
+    animation:float 9s ease-in-out infinite;
+    filter:drop-shadow(0 4px 8px rgba(231,177,92,0.25));
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-30px) rotate(12deg); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 4rem;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(246,169,196,0.55), transparent 55%),
+      radial-gradient(circle at 85% 15%, rgba(231,177,92,0.35), transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(251,216,227,0.7), transparent 60%),
+      var(--cream);
+  }
+
+  .hero-eyebrow{
+    position:relative;
+    z-index:1;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:.85rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--plum-soft);
+    background:var(--white);
+    padding:.5rem 1.1rem;
+    border-radius:999px;
+    box-shadow:var(--shadow-soft);
+    margin-bottom:2rem;
+    opacity:0;
+    animation:reveal-up .8s ease forwards .1s;
+  }
+
+  .hero-title{
+    position:relative;
+    z-index:1;
+    font-weight:800;
+    line-height:1.08;
+    font-size:clamp(2.4rem, 8vw, 5.2rem);
+    max-width:16ch;
+    opacity:0;
+    animation:reveal-up .9s ease forwards .3s;
+  }
+
+  .hero-title .congrats{
+    display:block;
+    background:linear-gradient(100deg, var(--blush-deep), var(--gold) 60%, var(--blush-deep));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero-title .subline{
+    display:block;
+    font-family:'Poppins', sans-serif;
+    font-weight:400;
+    font-size:clamp(1rem, 2.6vw, 1.4rem);
+    color:var(--plum-soft);
+    margin:.6rem 0 .3rem;
+    letter-spacing:.02em;
+  }
+
+  .name-highlight{
+    display:inline-block;
+    cursor:pointer;
+    position:relative;
+    font-style:italic;
+    color:var(--plum);
+    border-bottom:3px dashed var(--gold);
+    padding-bottom:.05em;
+    transition:transform .25s ease, color .25s ease;
+  }
+  .name-highlight:hover{
+    transform:translateY(-3px) scale(1.02);
+    color:#B8497A;
+  }
+  .name-highlight::after{
+    content:"tap me 💛";
+    position:absolute;
+    bottom:-1.6rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Poppins', sans-serif;
+    font-style:normal;
+    font-size:.65rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--plum-soft);
+    opacity:0;
+    transition:opacity .25s ease;
+    white-space:nowrap;
+  }
+  .name-highlight:hover::after{ opacity:.8; }
+
+  .hero-sub{
+    position:relative;
+    z-index:1;
+    margin-top:1.6rem;
+    font-size:1rem;
+    color:var(--plum-soft);
+    max-width:34ch;
+    line-height:1.6;
+    opacity:0;
+    animation:reveal-up .9s ease forwards .5s;
+  }
+
+  @keyframes reveal-up{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.4rem;
+    z-index:1;
+    color:var(--plum-soft);
+    font-size:.75rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .scroll-cue svg{
+    animation:bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(10px); }
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    position:relative;
+    padding:6rem 1.5rem;
+  }
+  .section-inner{
+    max-width:1080px;
+    margin:0 auto;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- MESSAGE SECTION ---------- */
+  .message-section{
+    background:var(--white);
+  }
+  .message-section .section-inner{
+    max-width:680px;
+    text-align:center;
+  }
+  .message-kicker{
+    font-size:.8rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:1.2rem;
+  }
+  .message-section h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:1.6rem;
+    font-weight:700;
+  }
+  .message-section p{
+    font-size:1.05rem;
+    line-height:1.85;
+    color:var(--plum-soft);
+    margin-bottom:1.2rem;
+  }
+  .message-section p:last-of-type{
+    color:var(--plum);
+    font-weight:500;
+  }
+  .message-divider{
+    width:60px;
+    height:3px;
+    border-radius:99px;
+    background:linear-gradient(90deg, var(--blush-deep), var(--gold));
+    margin:2rem auto 2.2rem;
+  }
+
+  /* ---------- MAJORS SECTION ---------- */
+  .majors-section{
+    background:linear-gradient(180deg, var(--white), var(--cream));
+  }
+  .majors-section .section-inner{
+    text-align:center;
+  }
+  .majors-section .message-kicker{ color:var(--blush-deep); }
+  .majors-section h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:.8rem;
+  }
+  .majors-section > .section-inner > p{
+    color:var(--plum-soft);
+    max-width:46ch;
+    margin:0 auto 3rem;
+    line-height:1.7;
+  }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:1.6rem;
+    text-align:left;
+  }
+
+  .major-card{
+    background:var(--white);
+    border-radius:22px;
+    padding:2rem 1.7rem;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(59,38,53,0.05);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    display:flex;
+    flex-direction:column;
+    gap:.9rem;
+  }
+  .major-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow);
+  }
+  .major-icon{
+    font-size:2.4rem;
+    line-height:1;
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--blush);
+    border-radius:16px;
+  }
+  .major-card:nth-child(2) .major-icon{ background:var(--gold-soft); }
+  .major-card:nth-child(3) .major-icon{ background:#DDEDE4; }
+  .major-card:nth-child(4) .major-icon{ background:#E7DBF6; }
+
+  .major-card h3{
+    font-size:1.3rem;
+    font-weight:600;
+  }
+  .major-card .desc{
+    font-size:.92rem;
+    line-height:1.6;
+    color:var(--plum-soft);
+  }
+  .support-note{
+    margin-top:3rem;
+    font-size:1.05rem;
+    line-height:1.8;
+    color:var(--plum);
+    font-weight:500;
+    max-width:44ch;
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+  }
+
+  .major-card .funny{
+    margin-top:auto;
+    font-size:.9rem;
+    line-height:1.55;
+    font-style:italic;
+    color:var(--plum);
+    background:var(--cream);
+    border-left:3px solid var(--gold);
+    padding:.8rem 1rem;
+    border-radius:0 10px 10px 0;
+  }
+  .funny::before{
+    content:"💬 ";
+  }
+
+  /* ---------- FORM SECTION ---------- */
+  .form-section{
+    background:var(--plum);
+    color:var(--cream);
+  }
+  .form-section .message-kicker{ color:var(--gold); }
+  .form-section .section-inner{
+    max-width:620px;
+    text-align:center;
+  }
+  .form-section h2{
+    color:var(--white);
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    margin-bottom:.6rem;
+  }
+  .form-section > .section-inner > p{
+    color:#D9C7D2;
+    margin-bottom:2.6rem;
+  }
+
+  .fun-form{
+    background:var(--cream);
+    color:var(--plum);
+    border-radius:24px;
+    padding:2.6rem 2rem;
+    box-shadow:var(--shadow);
+    text-align:left;
+  }
+
+  .form-group{
+    margin-bottom:2.1rem;
+  }
+  .form-group label.q{
+    display:block;
+    font-weight:600;
+    margin-bottom:.9rem;
+    font-size:1rem;
+  }
+
+  .radio-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.7rem;
+  }
+  .radio-pill{
+    position:relative;
+  }
+  .radio-pill input{
+    position:absolute;
+    opacity:0;
+    width:100%;
+    height:100%;
+    cursor:pointer;
+    margin:0;
+  }
+  .radio-pill span{
+    display:inline-block;
+    padding:.6rem 1.2rem;
+    border-radius:999px;
+    border:2px solid var(--blush);
+    background:var(--white);
+    font-size:.9rem;
+    transition:all .25s ease;
+  }
+  .radio-pill input:checked + span{
+    background:var(--blush-deep);
+    border-color:var(--blush-deep);
+    color:var(--white);
+    font-weight:600;
+  }
+  .radio-pill input:focus-visible + span{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  .text-input{
+    width:100%;
+    padding:.9rem 1.1rem;
+    border-radius:14px;
+    border:2px solid var(--blush);
+    background:var(--white);
+    font-family:'Poppins', sans-serif;
+    font-size:.95rem;
+    color:var(--plum);
+    transition:border-color .25s ease;
+  }
+  .text-input:focus{
+    outline:none;
+    border-color:var(--gold);
+  }
+
+  .range-row{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    flex:1;
+    height:8px;
+    border-radius:99px;
+    background:linear-gradient(90deg, var(--blush-deep), var(--gold));
+    outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--white);
+    border:4px solid var(--gold);
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--white);
+    border:4px solid var(--gold);
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+  }
+  .range-value{
+    min-width:2.4rem;
+    text-align:center;
+    font-weight:700;
+    font-size:1.1rem;
+    color:var(--blush-deep);
+  }
+
+  .submit-btn{
+    width:100%;
+    padding:1rem;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(100deg, var(--blush-deep), var(--gold));
+    color:var(--white);
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    letter-spacing:.03em;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 10px 25px -8px rgba(184,73,122,0.5);
+  }
+  .submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -8px rgba(184,73,122,0.6);
+  }
+  .submit-btn:active{
+    transform:translateY(0);
+  }
+
+  .form-success{
+    display:none;
+    text-align:center;
+    padding:2rem 1rem;
+  }
+  .form-success .big-emoji{
+    font-size:3rem;
+    margin-bottom:1rem;
+  }
+  .form-success p{
+    font-size:1.05rem;
+    line-height:1.7;
+    color:var(--plum);
+    font-weight:500;
+  }
+
+  footer{
+    text-align:center;
+    padding:2.5rem 1.5rem 3rem;
+    background:var(--plum);
+    color:#B79AAB;
+    font-size:.8rem;
+    letter-spacing:.05em;
+  }
+  footer .heart{ color:var(--gold); }
+
+  @media (max-width:480px){
+    section{ padding:4.5rem 1.2rem; }
+    .fun-form{ padding:2rem 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="sparkle-field" aria-hidden="true">
+      <svg class="sparkle" style="top:12%; left:8%; width:34px; animation-delay:0s;" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+      <svg class="sparkle" style="top:22%; right:10%; width:22px; animation-delay:1.2s;" viewBox="0 0 24 24" fill="var(--blush-deep)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+      <svg class="sparkle" style="bottom:18%; left:14%; width:26px; animation-delay:2.4s;" viewBox="0 0 24 24" fill="var(--blush-deep)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+      <svg class="sparkle" style="bottom:28%; right:16%; width:18px; animation-delay:3.6s;" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+      <svg class="sparkle" style="top:55%; left:4%; width:20px; animation-delay:1.8s;" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+      <svg class="sparkle" style="top:40%; right:6%; width:16px; animation-delay:0.6s;" viewBox="0 0 24 24" fill="var(--blush-deep)"><path d="M12 0l2.4 8.6L23 11l-8.6 2.4L12 22l-2.4-8.6L1 11l8.6-2.4z"/></svg>
+    </div>
+
+    <span class="hero-eyebrow">🎓 exam results are in</span>
+
+    <h1 class="hero-title">
+      <span class="congrats">CONGRATS BABY</span>
+      <span class="subline">my senior,</span>
+      <span class="name-highlight" id="nameEasterEgg" role="button" tabindex="0" aria-label="Click for a secret message">Alexandra Grace Walker</span>
+    </h1>
+
+    <p class="hero-sub">you did it. every late night studying just turned into your next chapter — and I could not be prouder of you.</p>
+
+    <div class="scroll-cue">
+      <span>scroll</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+  </section>
+
+  <!-- ================= MESSAGE ================= -->
+  <section class="message-section">
+    <div class="section-inner reveal">
+      <div class="message-kicker">a little note from me</div>
+      <h2>I am so unbelievably proud of you</h2>
+      <div class="message-divider"></div>
+      <p>I know you've been through a lot this year, baby, and I know it felt like it would never end — but really, this is just the start of your life. I'm so proud of you, and so happy to see all your effort finally pay off.</p>
+      <p>I know right now you're feeling a little lost, and thinking about taking a gap year — but please don't decide anything before you really take your time to think it through, and ask me anytime, of course. Anyway, I tried to make this a little more fun for you by putting all the majors you told me about right in front of your eyes, so it can help you choose.</p>
+    </div>
+  </section>
+
+  <!-- ================= MAJOR EXPLORER ================= -->
+  <section class="majors-section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="message-kicker">the major explorer</div>
+        <h2>So... what are we thinking, senior?</h2>
+        <p>Four solid options, four completely biased and unqualified opinions from your favorite long-distance boyfriend.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="major-card reveal">
+          <div class="major-icon">💻</div>
+          <h3>Computer Science</h3>
+          <p class="desc">You'd study programming, algorithms, and how software actually gets built — think logic puzzles that turn into real apps, websites, and systems.</p>
+          <p class="funny">I know you want to take it just because you think I'm cool with it.</p>
+        </div>
+
+        <div class="major-card reveal">
+          <div class="major-icon">🩺</div>
+          <h3>Medicine / Dentistry</h3>
+          <p class="desc">You'd dive into anatomy, biology, and patient care — years of hands-on clinical training that lead to a career actually helping people.</p>
+          <p class="funny">Pick this one only if it's really what you want — don't let your family choose it for you. This has to be your decision, made by you, for you.</p>
+        </div>
+
+        <div class="major-card reveal">
+          <div class="major-icon">🎨</div>
+          <h3>Art / Design</h3>
+          <p class="desc">You'd explore visual storytelling, color theory, and creative tools — building a portfolio that turns imagination into something people can see.</p>
+          <p class="funny">Pick this one if you want to make menus, graphics, and beautiful things for a living — and honestly, be so cool doing it.</p>
+        </div>
+      </div>
+
+      <p class="reveal support-note">Whatever major you end up picking, I'm going to be in your corner the whole way — always supporting you, always helping you go after it.</p>
+    </div>
+  </section>
+
+  <!-- ================= FUN FORM ================= -->
+  <section class="form-section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="message-kicker">one last thing</div>
+        <h2>A very official survey</h2>
+        <p>Completely unbiased. Completely necessary. Please answer honestly.</p>
+      </div>
+
+      <form class="fun-form reveal" id="funForm">
+        <div class="form-group">
+          <label class="q">1. Who is your favorite web developer?</label>
+          <div class="radio-options">
+            <label class="radio-pill">
+              <input type="radio" name="favDev" value="You" required>
+              <span>You</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="favDev" value="Also You">
+              <span>Also You</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="favDev" value="Still You">
+              <span>Still You</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="q" for="flowerInput">2. What's your favorite flower, and what's your favorite flower color? (asking for a friend)</label>
+          <input class="text-input" id="flowerInput" type="text" name="flower" placeholder="e.g. peonies, in blush pink" required>
+        </div>
+
+        <div class="form-group">
+          <label class="q" for="readySlider">3. How ready are you to absolutely crush senior year?</label>
+          <div class="range-row">
+            <input type="range" id="readySlider" name="ready" min="1" max="10" value="7">
+            <span class="range-value" id="readyValue">7</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit ✨</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="big-emoji">🎉💌</div>
+        <p>Form submitted! Your assigned senior year cheerleader has been notified. Check your phone!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    made with <span class="heart">♡</span> for my favorite senior
+  </footer>
+
+<script>
+  // ---------- Easter Egg ----------
+  const nameEl = document.getElementById('nameEasterEgg');
+  function triggerEasterEgg(){
+    alert("FINNNYYY FIINNN 🤍");
+  }
+  nameEl.addEventListener('click', triggerEasterEgg);
+  nameEl.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      triggerEasterEgg();
+    }
+  });
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---------- Range slider live value ----------
+  const slider = document.getElementById('readySlider');
+  const rangeValue = document.getElementById('readyValue');
+  slider.addEventListener('input', () => {
+    rangeValue.textContent = slider.value;
+  });
+
+  // ---------- Form submit + confetti ----------
+  const form = document.getElementById('funForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Confetti burst across the screen
+    const duration = 2.2 * 1000;
+    const end = Date.now() + duration;
+    const colors = ['#F6A9C4', '#E7B15C', '#FBD8E3', '#FFFFFF'];
+
+    (function frame(){
+      confetti({
+        particleCount: 4,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0 },
+        colors: colors
+      });
+      confetti({
+        particleCount: 4,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1 },
+        colors: colors
+      });
+      if(Date.now() < end){
+        requestAnimationFrame(frame);
+      }
+    })();
+
+    confetti({
+      particleCount: 120,
+      spread: 100,
+      origin: { y: 0.6 },
+      colors: colors
+    });
+
+    form.style.display = 'none';
+    formSuccess.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
